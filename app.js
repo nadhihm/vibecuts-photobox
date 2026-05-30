@@ -34,6 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Camera Elements
   const videoStream = document.getElementById('webcam-stream');
   const cameraPlaceholder = document.getElementById('camera-placeholder');
+  const cameraErrorMessage = document.getElementById('camera-error-message');
+  const placeholderMessageText = document.getElementById('placeholder-message-text');
   const btnStartCamera = document.getElementById('btn-start-camera');
   const btnStartSequence = document.getElementById('btn-start-sequence');
   const btnRetake = document.getElementById('btn-retake');
@@ -192,10 +194,18 @@ document.addEventListener('DOMContentLoaded', () => {
       
       state.isCameraActive = true;
       cameraPlaceholder.classList.add('hidden');
+      cameraErrorMessage.classList.add('hidden');
+      placeholderMessageText.classList.remove('hidden');
       btnStartSequence.disabled = false;
       playBeep(600, 0.15);
     } catch (err) {
       console.error('Kamera gagal diakses:', err);
+      
+      // Render visual error badge inside the placeholder UI
+      placeholderMessageText.classList.add('hidden');
+      cameraErrorMessage.textContent = `Error: ${err.name} - ${err.message}`;
+      cameraErrorMessage.classList.remove('hidden');
+      
       if (err.name === 'NotReadableError' || err.name === 'TrackStartError' || err.message.indexOf('Source unavailable') !== -1) {
         alert('Kamera Anda sedang digunakan atau terkunci oleh aplikasi/tab lain (seperti tab localhost:5500 yang sedang berjalan, Zoom, atau Discord). Harap tutup tab/aplikasi tersebut, lalu klik "Aktifkan Kamera" kembali!');
       } else {
@@ -211,6 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     state.isCameraActive = false;
     cameraPlaceholder.classList.remove('hidden');
+    cameraErrorMessage.classList.add('hidden');
+    placeholderMessageText.classList.remove('hidden');
     btnStartSequence.disabled = true;
   };
 

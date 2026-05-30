@@ -506,6 +506,23 @@ button:focus-visible {
   max-width: 200px;
 }
 
+.camera-error-text {
+  font-size: 0.75rem;
+  color: #ff4d6d;
+  background: rgba(255, 8, 68, 0.1);
+  border: 1px solid var(--danger);
+  padding: 6px 12px;
+  border-radius: 6px;
+  max-width: 260px;
+  word-break: break-word;
+  box-shadow: 0 0 10px rgba(255, 8, 68, 0.2);
+  margin-top: 5px;
+}
+
+.camera-error-text.hidden {
+  display: none;
+}
+
 /* Flash Screen Effect */
 .screen-flash {
   position: absolute;
