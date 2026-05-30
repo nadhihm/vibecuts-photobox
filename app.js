@@ -183,15 +183,24 @@ document.addEventListener('DOMContentLoaded', () => {
       localStream = await navigator.mediaDevices.getUserMedia(constraints);
       videoStream.srcObject = localStream;
       
-      videoStream.onloadedmetadata = () => {
-        state.isCameraActive = true;
-        cameraPlaceholder.classList.add('hidden');
-        btnStartSequence.disabled = false;
-        playBeep(600, 0.15);
-      };
+      // Explicitly trigger play to guarantee video rendering on all desktop and mobile browsers
+      try {
+        await videoStream.play();
+      } catch (playErr) {
+        console.error('Video play failed:', playErr);
+      }
+      
+      state.isCameraActive = true;
+      cameraPlaceholder.classList.add('hidden');
+      btnStartSequence.disabled = false;
+      playBeep(600, 0.15);
     } catch (err) {
       console.error('Kamera gagal diakses:', err);
-      alert('Gagal mengakses kamera Anda. Harap pastikan izin kamera telah diberikan di browser Anda.');
+      if (err.name === 'NotReadableError' || err.name === 'TrackStartError' || err.message.indexOf('Source unavailable') !== -1) {
+        alert('Kamera Anda sedang digunakan atau terkunci oleh aplikasi/tab lain (seperti tab localhost:5500 yang sedang berjalan, Zoom, atau Discord). Harap tutup tab/aplikasi tersebut, lalu klik "Aktifkan Kamera" kembali!');
+      } else {
+        alert('Gagal mengakses kamera Anda. Harap pastikan izin kamera telah diberikan di browser Anda.');
+      }
     }
   };
 
