@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCuts Studio - Premium Virtual Y2K Photobox & Selfie Booth</title>
+  <meta name="description" content="Tangkap keseruan foto strip 4-cut ala Korea dan retro Y2K. Gunakan filter estetik, stiker lucu, bingkai kustom holografik, dan ekspor langsung secara instan!">
+  <meta name="keywords" content="photobox online, 4 cut photo, y2k photobox, korean photo booth, retro camera, self photo studio">
+  <meta name="author" content="VibeCuts Studio">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VibeCuts Studio - Premium Virtual Y2K Photobox">
+  <meta property="og:description" content="Self-photo studio retro Y2K interaktif langsung dari browsermu. Dapatkan foto strip 4-cut estetik dengan filter dan stiker premium.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&h=630&q=80">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+  <!-- Background Animated Mesh Gradients -->
+  <div class="mesh-background">
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
+  </div>
+
+  <!-- Splash / Welcome Landing Screen -->
+  <section id="welcome-screen" class="welcome-screen">
+    <div class="welcome-card">
+      <div class="logo-badge">Y2K TECH</div>
+      <h1 class="welcome-title">VIBE<span>CUTS</span></h1>
+      <p class="welcome-subtitle">Aesthetic Virtual Photobox & Self-Photo Studio</p>
+      
+      <div class="welcome-features">
+        <div class="v-feature">
+          <i class="fa-solid fa-camera-retro"></i>
+          <span>4-Cut Photo Strip</span>
+        </div>
+        <div class="v-feature">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Retro Filters</span>
+        </div>
+        <div class="v-feature">
+          <i class="fa-solid fa-face-smile-wink"></i>
+          <span>Y2K Stickers</span>
+        </div>
+      </div>
+      
+      <button id="btn-enter-studio" class="btn-primary pulse-btn">
+        ENTER STUDIO <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main App Header -->
+  <header class="app-header hidden">
+    <div class="logo-area">
+      <span class="logo-icon"><i class="fa-solid fa-camera-retro"></i></span>
+      <span class="logo-text">VIBE<span class="highlight">CUTS</span></span>
+    </div>
+    <div class="header-actions">
+      <span class="version-tag">v1.0.0-BETA</span>
+    </div>
+  </header>
+
+  <!-- Main Studio Layout -->
+  <main id="studio-container" class="studio-container hidden">
+    
+    <!-- LEFT SIDE: Camera Feed / Captured Strip Preview -->
+    <section class="studio-left">
+      <h2 class="sr-only">Kamera dan Pratinjau Foto Strip</h2>
+      
+      <!-- Camera Viewport Box -->
+      <div class="camera-card">
+        <div class="card-header">
+          <div class="camera-dot-active"></div>
+          <span class="card-title-text">LIVE STREAM FEED</span>
+        </div>
+        
+        <div class="viewport-wrapper">
+          <!-- Video Stream -->
+          <video id="webcam-stream" autoplay playsinline muted class="camera-video"></video>
+          
+          <!-- Screen Flash Effect -->
+          <div id="screen-flash" class="screen-flash"></div>
+          
+          <!-- Countdown Overlay -->
+          <div id="countdown-overlay" class="countdown-overlay hidden">
+            <span id="countdown-number">3</span>
+          </div>
+
+          <!-- Camera Placeholder / Off State -->
+          <div id="camera-placeholder" class="camera-placeholder">
+            <i class="fa-solid fa-video-slash"></i>
+            <p>Izinkan akses kamera untuk memulai</p>
+            <button id="btn-start-camera" class="btn-secondary">Aktifkan Kamera</button>
+          </div>
+          
+          <!-- Shutter Indicator Flash -->
+          <div id="shutter-indicator" class="shutter-indicator">SNAP!</div>
+        </div>
+        
+        <!-- Camera Controls -->
+        <div class="camera-controls">
+          <div class="control-row">
+            <button id="btn-start-sequence" class="btn-primary" disabled>
+              <i class="fa-solid fa-bolt"></i> TAKE 4 PHOTOS
+            </button>
+            <button id="btn-retake" class="btn-danger hidden">
+              <i class="fa-solid fa-rotate-left"></i> RETAKE
+            </button>
+          </div>
+          
+          <!-- Sequential Captures Indicators -->
+          <div class="capture-progress">
+            <div class="progress-dot" id="dot-1">1</div>
+            <div class="progress-dot" id="dot-2">2</div>
+            <div class="progress-dot" id="dot-3">3</div>
+            <div class="progress-dot" id="dot-4">4</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER SIDE: Real-time Photo Strip Editor (Frames & Interactive Stickers) -->
+    <section class="studio-center">
+      <h2 class="sr-only">Editor Foto Strip</h2>
+      
+      <!-- The Photo Strip Canvas Frame -->
+      <div class="frame-viewer-container">
+        <!-- Interactive Strip Frame -->
+        <div id="photobox-strip" class="photobox-strip frame-korean-pastel">
+          <div class="strip-header">
+            <span class="strip-header-text">VIBECUTS STUDIO</span>
+          </div>
+          
+          <!-- The 4 Captured Slots -->
+          <div class="strip-grid">
+            <div class="photo-slot" id="slot-1" data-slot="1">
+              <div class="slot-placeholder"><i class="fa-regular fa-image"></i></div>
+            </div>
+            <div class="photo-slot" id="slot-2" data-slot="2">
+              <div class="slot-placeholder"><i class="fa-regular fa-image"></i></div>
+            </div>
+            <div class="photo-slot" id="slot-3" data-slot="3">
+              <div class="slot-placeholder"><i class="fa-regular fa-image"></i></div>
+            </div>
+            <div class="photo-slot" id="slot-4" data-slot="4">
+              <div class="slot-placeholder"><i class="fa-regular fa-image"></i></div>
+            </div>
+          </div>
+          
+          <!-- Sticker Container Layer -->
+          <div id="sticker-container-layer" class="sticker-container-layer"></div>
+          
+          <!-- Footer of the Strip -->
+          <div class="strip-footer">
+            <span class="footer-logo">VIBECUTS</span>
+            <span class="footer-date" id="strip-footer-date">2026.05.31</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDE: Control Panels (Filters, Frames, Stickers, Export) -->
+    <section class="studio-right">
+      <h2 class="sr-only">Panel Kontrol dan Kustomisasi</h2>
+      
+      <!-- Toolbox Container with Tabs -->
+      <div class="toolbox-card">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="tab-filters">
+            <i class="fa-solid fa-circle-half-stroke"></i> Filters
+          </button>
+          <button class="tab-btn" data-tab="tab-frames">
+            <i class="fa-solid fa-border-all"></i> Frames
+          </button>
+          <button class="tab-btn" data-tab="tab-stickers">
+            <i class="fa-solid fa-face-laugh-beam"></i> Stickers
+          </button>
+        </div>
+        
+        <div class="tab-content-container">
+          
+          <!-- TAB 1: FILTERS -->
+          <div id="tab-filters" class="tab-content active">
+            <h3 class="panel-section-title">Retro & Aesthetic Filters</h3>
+            <div class="filters-grid">
+              
+              <button class="filter-item-btn active" data-filter="normal">
+                <div class="filter-preview preview-normal"></div>
+                <span>Normal</span>
+              </button>
+              
+              <button class="filter-item-btn" data-filter="vintage-film">
+                <div class="filter-preview preview-vintage"></div>
+                <span>Vintage Film</span>
+              </button>
+              
+              <button class="filter-item-btn" data-filter="y2k-digicam">
+                <div class="filter-preview preview-digicam"></div>
+                <span>Y2K Digicam</span>
+              </button>
+              
+              <button class="filter-item-btn" data-filter="neon-euphoria">
+                <div class="filter-preview preview-neon"></div>
+                <span>Neon Glow</span>
+              </button>
+              
+              <button class="filter-item-btn" data-filter="cyber-glitch">
+                <div class="filter-preview preview-glitch"></div>
+                <span>Cyber Glitch</span>
+              </button>
+              
+              <button class="filter-item-btn" data-filter="classic-bw">
+                <div class="filter-preview preview-bw"></div>
+                <span>Classic B&W</span>
+              </button>
+              
+            </div>
+          </div>
+          
+          <!-- TAB 2: FRAMES -->
+          <div id="tab-frames" class="tab-content">
+            <h3 class="panel-section-title">Frame Styles</h3>
+            <div class="frames-list">
+              
+              <button class="frame-selector-btn active" data-frame="frame-korean-pastel">
+                <div class="frame-swatch swatch-pastel"></div>
+                <div class="frame-info">
+                  <h4>Korean Pastel</h4>
+                  <p>Warna pastel manis minimalis</p>
+                </div>
+              </button>
+              
+              <button class="frame-selector-btn" data-frame="frame-holographic">
+                <div class="frame-swatch swatch-holographic"></div>
+                <div class="frame-info">
+                  <h4>Dreamy Hologram</h4>
+                  <p>Gradasi neon chrome estetik</p>
+                </div>
+              </button>
+              
+              <button class="frame-selector-btn" data-frame="frame-grunge-metal">
+                <div class="frame-swatch swatch-grunge"></div>
+                <div class="frame-info">
+                  <h4>Grunge Metal</h4>
+                  <p>Estetika industrial gelap Y2K</p>
+                </div>
+              </button>
+              
+              <button class="frame-selector-btn" data-frame="frame-retro-polaroid">
+                <div class="frame-swatch swatch-polaroid"></div>
+                <div class="frame-info">
+                  <h4>Retro Newspaper</h4>
+                  <p>Tekstur vintage surat kabar lama</p>
+                </div>
+              </button>
+              
+            </div>
+            
+            <div class="frame-customizer-options">
+              <h4 class="sub-panel-title">Warna Bingkai Kustom</h4>
+              <div class="custom-color-picker-row">
+                <button class="color-dot active" data-color="#ffb7c5" style="background-color: #ffb7c5;"></button>
+                <button class="color-dot" data-color="#bce3c8" style="background-color: #bce3c8;"></button>
+                <button class="color-dot" data-color="#b3d4fc" style="background-color: #b3d4fc;"></button>
+                <button class="color-dot" data-color="#e0bbf6" style="background-color: #e0bbf6;"></button>
+                <button class="color-dot" data-color="#fff8db" style="background-color: #fff8db;"></button>
+                <button class="color-dot" data-color="#ffffff" style="background-color: #ffffff;"></button>
+                <button class="color-dot" data-color="#111111" style="background-color: #111111;"></button>
+                <div class="custom-color-input-wrapper">
+                  <label for="frame-color-input" class="sr-only">Warna Bingkai Kustom</label>
+                  <input type="color" id="frame-color-input" value="#ffb7c5" class="color-picker-input">
+                  <i class="fa-solid fa-sliders"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- TAB 3: STICKERS -->
+          <div id="tab-stickers" class="tab-content">
+            <div class="sticker-header-actions">
+              <h3 class="panel-section-title">Y2K Sticker Station</h3>
+              <button id="btn-clear-stickers" class="btn-clear-all" title="Hapus semua stiker">
+                <i class="fa-solid fa-trash-can"></i> Hapus Semua
+              </button>
+            </div>
+            <p class="panel-instruction-text">Klik stiker untuk menambahkannya ke foto strip. Geser, cubit, atau putar menggunakan tombol kontrol di stiker!</p>
+            
+            <div class="sticker-selector-container">
+              <div class="sticker-category-group">
+                <h4 class="sub-panel-title">Y2K Chrome & Stars</h4>
+                <div class="stickers-grid-list" id="stars-stickers">
+                  <!-- Generated dynamic SVGs or text stickers will be loaded here -->
+                </div>
+              </div>
+              
+              <div class="sticker-category-group">
+                <h4 class="sub-panel-title">Cute Retro Doodles</h4>
+                <div class="stickers-grid-list" id="doodles-stickers">
+                  <!-- Doodles stickers will be loaded here -->
+                </div>
+              </div>
+
+              <div class="sticker-category-group">
+                <h4 class="sub-panel-title">Retro Texts & Slogans</h4>
+                <div class="stickers-grid-list" id="texts-stickers">
+                  <!-- Text badges will be loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- EXPORT CARD (PERMANENT BOTTOM SECTION OF TOOLBOX) -->
+        <div class="export-panel">
+          <button id="btn-download-strip" class="btn-export-primary" disabled>
+            <i class="fa-solid fa-download"></i> DOWNLOAD PHOTO STRIP
+          </button>
+          
+          <button id="btn-github-deploy" class="btn-export-github">
+            <i class="fa-brands fa-github"></i> SHARE TO GITHUB PAGES
+          </button>
+        </div>
+        
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- Modal for GitHub Deployment Info -->
+  <dialog id="github-modal" class="github-modal">
+    <div class="modal-content">
+      <button id="btn-close-modal" class="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <i class="fa-brands fa-github logo-modal-git"></i>
+        <h3>Deploy ke GitHub Pages</h3>
+      </div>
+      <div class="modal-body">
+        <p>Saya bisa langsung mengunggah website cantik **VibeCuts Studio** ini ke akun GitHub Anda, agar website ini bisa diakses di internet secara publik!</p>
+        
+        <div class="status-check-list">
+          <div class="check-item" id="git-cli-check">
+            <span class="check-icon"><i class="fa-solid fa-circle-question"></i></span>
+            <span class="check-label">Memeriksa Git di Komputer Anda...</span>
+          </div>
+        </div>
+
+        <div class="git-instructions">
+          <p class="warning-text"><i class="fa-solid fa-triangle-exclamation"></i> <strong>Penting:</strong> Untuk melakukan deployment otomatis, komputer Anda perlu terhubung dengan akun GitHub Anda melalui Git CLI.</p>
+          
+          <div id="git-action-box" class="git-action-box">
+            <p><strong>Langkah Mudah Menghubungkan Git:</strong></p>
+            <ol>
+              <li>Buka terminal/PowerShell di komputer Anda.</li>
+              <li>Jalankan perintah ini jika belum pernah login: <br><code>git config --global user.name "NamaAnda"</code><br><code>git config --global user.email "email@anda.com"</code></li>
+              <li>Jika Anda ingin saya yang melakukannya otomatis sekarang, silakan katakan **"Ayo upload ke GitHub"** di chat, dan saya akan mengecek dan memprosesnya untuk Anda secara instan!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-run-deploy-now" class="btn-primary">MULAI DEPLOYMENT SEKARANG</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Sound effect credits and audio elements are generated programmatically via Web Audio API -->
+  <script src="app.js"></script>
+</body>
+</html>
